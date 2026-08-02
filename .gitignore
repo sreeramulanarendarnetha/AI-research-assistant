@@ -1,0 +1,28 @@
+<<<<<<< HEAD
+venv/
+__pycache__/
+*.pyc
+.env
+data/raw_documents/*
+!data/raw_documents/.gitkeep
+data/vector_db/*
+!data/vector_db/.gitkeep
+data/dataset/*
+!data/dataset/.gitkeep
+data/app.db
+models/*.h5
+models/*.pickle
+models/labels.json
+.pytest_cache/
+*.egg-info/
+.DS_Store
+=======
+# Local environment variables
+.env
+
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+>>>>>>> bfcf67531411770930838ab24f7ddf28eee01a4c
