@@ -1,122 +1,485 @@
-<<<<<<< HEAD
-# AI Research & Knowledge Assistant
+# 🧠 AI Research & Knowledge Assistant
 
-A production-grade, enterprise-ready RAG (Retrieval-Augmented Generation) backend for
-processing, analyzing, and querying large repositories of unstructured PDF documents —
-technical specs, whitepapers, academic papers, and more.
+<p align="center">
 
-## Features
+### Enterprise-Grade RAG Platform for Intelligent Document Understanding
 
-- **Document Ingestion & Metadata Tracking** — async PDF upload with page-level metadata and status tracking (`PENDING` → `PROCESSING` → `PROCESSED`/`FAILED`).
-- **Semantic & Hybrid Search** — dense vector search (ChromaDB + sentence-transformers) combined with sparse BM25 keyword search.
-- **RAG Question Answering** — context-grounded answers with explicit document + page citations, and a strict "I cannot determine the answer..." fallback.
-- **Multi-Document Comparison & Summarization** — Executive/Technical/Bullet/Key-Takeaway summaries, and side-by-side comparison across selected documents.
-- **TensorFlow Document Classification** — a trainable Keras text classifier that auto-categorizes uploads into domains (AI, Cyber Security, Cloud Computing, Robotics, etc.).
-- **Conversational Memory** — session-based multi-turn chat history so follow-ups ("What are *its* limitations?") resolve correctly.
-- **System Analytics** — total documents/chunks, category distribution, top-queried documents and questions.
+**Upload PDFs • Search Knowledge • Ask Questions • Generate Insights • Analyze Research**
 
-## Project Structure
+</p>
+
+<p align="center">
+
+![Python](https://img.shields.io/badge/Python-3.10+-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green)
+![ChromaDB](https://img.shields.io/badge/Vector%20DB-ChromaDB-orange)
+![TensorFlow](https://img.shields.io/badge/ML-TensorFlow-yellow)
+![RAG](https://img.shields.io/badge/AI-RAG-purple)
+
+</p>
+
+---
+
+# 🚀 Overview
+
+**AI Research & Knowledge Assistant** is a production-ready **Retrieval-Augmented Generation (RAG)** platform designed for processing, understanding, and querying large collections of unstructured PDF documents.
+
+It transforms:
+
+* Technical documentation
+* Research papers
+* Whitepapers
+* Academic documents
+* Enterprise knowledge bases
+
+into an intelligent conversational knowledge system.
+
+---
+
+# ✨ Key Features
+
+## 📄 Intelligent Document Processing
+
+* Async PDF upload pipeline
+* Page-level metadata extraction
+* Document lifecycle tracking
+
+Workflow:
+
+```
+PENDING
+   ↓
+PROCESSING
+   ↓
+PROCESSED / FAILED
+```
+
+---
+
+## 🔍 Hybrid Semantic Search
+
+Combines multiple retrieval strategies:
+
+### Dense Retrieval
+
+Powered by:
+
+* ChromaDB
+* Sentence Transformers embeddings
+
+### Sparse Retrieval
+
+Powered by:
+
+* BM25 keyword search
+
+### Hybrid Ranking
+
+Combines:
+
+```
+Semantic Meaning + Keyword Accuracy
+```
+
+for higher-quality retrieval.
+
+---
+
+# 🤖 RAG Question Answering
+
+Ask questions directly against your uploaded documents.
+
+Features:
+
+✅ Context-grounded responses
+✅ Document citations
+✅ Page references
+✅ Hallucination prevention
+✅ Safe fallback responses
+
+Example:
+
+```
+Question:
+"What methodology does this research paper use?"
+
+Answer:
+
+The paper uses a transformer-based approach...
+
+Source:
+[Document: research.pdf]
+[Page: 12]
+```
+
+---
+
+# 📚 Multi-Document Intelligence
+
+Generate:
+
+## Executive Summary
+
+High-level overview for decision makers.
+
+## Technical Summary
+
+Architecture, algorithms, and implementation details.
+
+## Bullet Summary
+
+Quick knowledge extraction.
+
+## Key Takeaways
+
+Important conclusions and findings.
+
+---
+
+# 🧠 AI Document Classification
+
+TensorFlow-powered classifier automatically categorizes documents into domains:
+
+Examples:
+
+* Artificial Intelligence
+* Cyber Security
+* Cloud Computing
+* Robotics
+* Data Science
+
+Pipeline:
+
+```
+PDF
+ ↓
+Text Extraction
+ ↓
+Classifier
+ ↓
+Domain Category
+```
+
+---
+
+# 💬 Conversational Memory
+
+Supports multi-turn conversations.
+
+Example:
+
+```
+User:
+What approach does this paper use?
+
+Assistant:
+The paper proposes a transformer architecture.
+
+User:
+What are its limitations?
+
+Assistant:
+Based on the previous context...
+```
+
+Session-based memory enables natural conversations.
+
+---
+
+# 📊 Analytics Dashboard
+
+Track:
+
+* Total documents
+* Total chunks
+* Category distribution
+* Most queried documents
+* Popular questions
+* System usage statistics
+
+---
+
+# 🏗️ Architecture
+
+```mermaid
+flowchart TD
+
+A[PDF Upload]
+-->B[Document Processing]
+
+B
+-->C[Chunking]
+
+C
+-->D[Embeddings]
+
+D
+-->E[ChromaDB Vector Store]
+
+E
+-->F[Hybrid Search]
+
+F
+-->G[RAG Pipeline]
+
+G
+-->H[LLM Generation]
+
+H
+-->I[Answer + Citations]
+```
+
+---
+
+# 📂 Project Structure
 
 ```
 ai-research-assistant/
-├── config/                  # Settings (pydantic-settings, .env driven)
-├── data/                    # raw_documents/, vector_db/, dataset/
-├── models/                  # tf_classifier.h5, tokenizer/labels
+
+├── config/
+│   └── Application settings
+
+├── data/
+│   ├── raw_documents/
+│   ├── vector_db/
+│   └── dataset/
+
+├── models/
+│   ├── tf_classifier.h5
+│   └── tokenizer
+
 ├── src/
-│   ├── database/            # SQLAlchemy models + session
-│   ├── document_processing/ # PDF parsing + chunking
-│   ├── ml/                  # TensorFlow classifier: prep, train, predict
-│   ├── vector_store/        # ChromaDB + BM25 hybrid search manager
-│   ├── rag/                 # QA chain, summarizer, comparator, LLM client
-│   └── analytics/           # Usage metrics
-├── routes/                  # FastAPI routers
-├── tests/                   # pytest unit tests
-└── main.py                  # FastAPI app entry point
+
+│   ├── database/
+│   │   └── SQLAlchemy models
+
+│   ├── document_processing/
+│   │   └── PDF extraction + chunking
+
+│   ├── ml/
+│   │   └── TensorFlow classifier
+
+│   ├── vector_store/
+│   │   └── ChromaDB + BM25 search
+
+│   ├── rag/
+│   │   └── QA + summarization
+
+│   └── analytics/
+
+├── routes/
+│   └── FastAPI endpoints
+
+├── tests/
+
+└── main.py
 ```
 
-## Setup
+---
+
+# ⚙️ Installation
+
+## Clone Repository
 
 ```bash
-# 1. Create and activate a virtual environment
+git clone https://github.com/<username>/ai-research-assistant.git
+
+cd ai-research-assistant
+```
+
+---
+
+## Create Environment
+
+```bash
 python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+```
 
-# 2. Install dependencies
+Activate:
+
+### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+### Linux/Mac
+
+```bash
+source venv/bin/activate
+```
+
+---
+
+## Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-# 3. Configure environment
-cp .env.example .env
-# then edit .env and set OPENAI_API_KEY or GOOGLE_API_KEY (one is required for the LLM)
+---
 
-# 4. (Optional but recommended) Train the domain classifier
-#    Uses a small bootstrap dataset out of the box — swap in
-#    data/dataset/domains.csv (columns: text,label) for real data.
-python -m src.ml.train_classifier
+## Configure Environment
 
-# 5. Run the API server
+Create:
+
+```
+.env
+```
+
+Add:
+
+```env
+OPENAI_API_KEY=your_key
+
+# OR
+
+GOOGLE_API_KEY=your_key
+```
+
+---
+
+# ▶️ Run Application
+
+Start FastAPI:
+
+```bash
 uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Swagger UI: **http://localhost:8000/docs**
+Open:
 
-## API Overview
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/documents/upload` | Upload a PDF; kicks off background processing |
-| GET | `/documents/` | List all documents + status |
-| GET | `/documents/{doc_id}` | Get a single document's metadata |
-| DELETE | `/documents/{doc_id}` | Delete a document (file + vector index) |
-| POST | `/documents/{doc_id}/reprocess` | Re-run the ingestion pipeline |
-| POST | `/search` | Semantic / keyword / hybrid search |
-| POST | `/ask` | RAG question answering with citations + memory (`session_id`) |
-| GET | `/analysis/summarize/{doc_id}` | Multi-tier document summary |
-| POST | `/analysis/compare` | Compare 2+ documents |
-| POST | `/analysis/classify` | Classify arbitrary text into a domain |
-| GET | `/analytics/stats` | System-wide usage stats |
-| GET | `/analytics/top-documents` | Most-queried documents |
-| GET | `/analytics/top-questions` | Most frequent questions |
-
-## Example Usage
-
-```bash
-# Upload a document
-curl -X POST http://localhost:8000/documents/upload -F "file=@paper.pdf"
-
-# Ask a question (grounded in retrieved context, with citations)
-curl -X POST http://localhost:8000/ask \
-  -H "Content-Type: application/json" \
-  -d '{"query": "What methodology does this paper use?"}'
-
-# Follow-up in the same session (memory-aware)
-curl -X POST http://localhost:8000/ask \
-  -H "Content-Type: application/json" \
-  -d '{"query": "What are its limitations?", "session_id": "<session_id from previous response>"}'
+```
+http://localhost:8000/docs
 ```
 
-## Testing
+Swagger API documentation will be available.
+
+---
+
+# 🔌 API Endpoints
+
+| Method | Endpoint            | Description       |
+| ------ | ------------------- | ----------------- |
+| POST   | `/documents/upload` | Upload PDF        |
+| GET    | `/documents/`       | List documents    |
+| GET    | `/documents/{id}`   | Document details  |
+| DELETE | `/documents/{id}`   | Remove document   |
+| POST   | `/search`           | Hybrid search     |
+| POST   | `/ask`              | RAG Q&A           |
+| POST   | `/analysis/compare` | Compare documents |
+| GET    | `/analytics/stats`  | System statistics |
+
+---
+
+# 🧪 Example Usage
+
+## Upload PDF
+
+```bash
+curl -X POST \
+http://localhost:8000/documents/upload \
+-F "file=@paper.pdf"
+```
+
+---
+
+## Ask Question
+
+```bash
+curl -X POST \
+http://localhost:8000/ask \
+-H "Content-Type: application/json" \
+-d '{"query":"What methodology is used?"}'
+```
+
+---
+
+# 🧪 Testing
+
+Run:
 
 ```bash
 pytest tests/ -v
 ```
 
-Tests cover chunking correctness, RAG fallback behavior (mocked, no live LLM calls),
-and dataset-prep utilities for the classifier — so the suite runs without API keys.
+Tests include:
 
-## Notes on Local-Only Operation
+✅ Chunking validation
+✅ RAG fallback testing
+✅ Dataset preparation
+✅ Mocked LLM testing
 
-- The LLM defaults to OpenAI (`gpt-4o`) via LangChain; set `GOOGLE_API_KEY`
-  in `.env` to use Gemini instead (e.g. `LLM_MODEL=gemini-1.5-pro`) — every
-  LLM call (QA, summarization, comparison) routes through the single
-  `get_llm()` in `src/rag/llm_client.py`, which picks Gemini ahead of
-  OpenAI automatically whenever a Google key is present. No other code
-  changes needed.
-- To run fully offline/local instead, swap `src/rag/llm_client.py`'s
-  `ChatOpenAI`/`ChatGoogleGenerativeAI` for
-  `langchain_community.chat_models.ChatOllama` pointed at a local Llama-3/Mistral model.
-- Embeddings default to a local `sentence-transformers` model (no API key needed).
+No API keys required.
 
-> ⚠️ Never commit `.env` or paste a real API key into a chat/issue/PR —
-> treat any key that leaks that way as compromised and rotate it
-> immediately in the provider's console.
-=======
+---
+
+# 🔌 LLM Support
+
+Supported providers:
+
+| Provider      | Support       |
+| ------------- | ------------- |
+| OpenAI        | GPT models    |
+| Google Gemini | Gemini models |
+| Local Models  | Ollama        |
+
+The system automatically selects Gemini when:
+
+```env
+GOOGLE_API_KEY
+```
+
+is available.
+
+---
+
+# 🔐 Security Notes
+
+⚠️ Never commit:
+
+```
+.env
+API keys
+credentials
+private documents
+```
+
+If a key is exposed:
+
+1. Revoke immediately.
+2. Generate a new key.
+3. Update your environment.
+
+---
+
+# 🚀 Future Improvements
+
+* [ ] Streaming responses
+* [ ] Multi-user authentication
+* [ ] Cloud deployment
+* [ ] Advanced reranking models
+* [ ] Knowledge graph integration
+* [ ] Real-time document monitoring
+
+---
+
+# ⭐ Why This Project?
+
+This project demonstrates a complete AI engineering workflow:
+
+✔ RAG architecture
+✔ Vector search
+✔ LLM integration
+✔ Machine learning classification
+✔ Backend API design
+✔ Document intelligence
+✔ Production-ready evaluation
+
+---
+
+<p align="center">
+
+⭐ If you find this project useful, consider starring the repository!
+
+</p>
