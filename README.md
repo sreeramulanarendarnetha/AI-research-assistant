@@ -470,18 +470,3 @@ Contributions are welcome.
 3. Commit your changes.
 4. Push to your branch.
 5. Open a Pull Request.
-
----
-
-## 📄 License
-
-This project is intended for educational and learning purposes. Add an open-source license (such as the MIT License) if you plan to distribute or publish it.
-
----
-
-## 👨‍💻 Author
-
-Developed as part of the **Startupbox AI-Powered Sports Quiz Generation Agent Assignment** using Python, Streamlit, ChromaDB, DuckDuckGo Search, and OpenAI/Gemini.
->>>>>>> bfcf67531411770930838ab24f7ddf28eee01a4c
-"# AI-Powered-Sports-Quiz-Generator" 
-"# AI-Research-Assistant" 
