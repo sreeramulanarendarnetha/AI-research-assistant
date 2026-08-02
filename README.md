@@ -484,3 +484,4 @@ This project is intended for educational and learning purposes. Add an open-sour
 Developed as part of the **Startupbox AI-Powered Sports Quiz Generation Agent Assignment** using Python, Streamlit, ChromaDB, DuckDuckGo Search, and OpenAI/Gemini.
 >>>>>>> bfcf67531411770930838ab24f7ddf28eee01a4c
 "# AI-Powered-Sports-Quiz-Generator" 
+"# AI-Research-Assistant" 
